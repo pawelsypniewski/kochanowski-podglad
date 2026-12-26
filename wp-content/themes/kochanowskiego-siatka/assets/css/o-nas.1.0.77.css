@@ -1,0 +1,39 @@
+/* „O nas” w układzie nowych stron (klasy u-* z usluga.css, n-* na blokach w treści; działa też w edytorze). */
+.u .u-gora.n-gora { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 28px; align-items: end; padding: 0 var(--pad-r) 112px var(--pad-l); }
+.u .n-gora .u-gora__t { grid-column: 1 / 7; }
+.u .n-gora__p { grid-column: 7 / 13; padding-left: 28px; }
+.u .n-gora h3 { font: 700 30px/42px var(--font-head); color: var(--ink); }
+.u .n-sprzet { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 28px; align-items: center; padding: 84px var(--pad-r) 84px var(--pad-l); background: var(--surface-alt); }
+.u .n-sprzet > figure { grid-column: 1 / 7; max-width: 480px; }
+.u .n-sprzet > p { grid-column: 7 / 13; padding-left: 28px; }
+.u .n-wygoda { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 28px; align-items: start; padding: 84px var(--pad-r) 84px var(--pad-l); background: var(--brand-teal); }
+.u .n-wygoda h3 { grid-column: 1 / 7; font: 700 26px/38px var(--font-head); color: var(--ink-on-brand); }
+.u .n-wygoda__t { grid-column: 7 / 13; padding-left: 28px; }
+.u .n-wygoda p { color: var(--ink-on-brand); }
+.u .n-wygoda .wp-block-buttons { margin: 28px 0 0; }
+.u .n-wygoda .wp-block-button__link { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 0; border-radius: var(--radius-ui); background: var(--primary); color: #fff; font: 600 16px/20px var(--font-body); text-decoration: none; transition: background-color 140ms; }
+.u .n-wygoda .wp-block-button__link:hover { background: var(--primary-hover); color: #fff; }
+.u .n-przychodnie { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; padding: 112px var(--pad-r) 112px var(--pad-l); }
+.u .n-przychodnie > h2 { grid-column: 1 / -1; margin-bottom: 42px; }
+.u .n-przychodnie .sg-placowka { grid-column: auto; grid-row: auto; }
+.u .sg-placowka__dzielnica { font: 700 13px/28px var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: var(--teal-700); }
+.u .sg-placowka__dzielnica + h3 { margin-top: 0 !important; }
+.u .sg-placowka h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 899px) {
+	.u .u-gora.n-gora { display: block; padding: 0 0 70px; }
+	.u .n-gora .u-gora__t { padding-bottom: 0; }
+	.u .n-gora__p { padding: 28px 16px 0; }
+	.u .n-gora h3 { font-size: 22px; line-height: 32px; }
+	.u .n-sprzet { display: block; padding: 0; }
+	.u .n-sprzet > figure { max-width: none; }
+	.u .n-sprzet > p { padding: 42px 16px 56px; }
+	.u .n-wygoda { display: block; padding: 56px 16px; }
+	.u .n-wygoda h3 { font-size: 20px; line-height: 30px; }
+	.u .n-wygoda__t { padding: 14px 0 0; }
+	.u .n-wygoda :is(.wp-block-button, .wp-block-button__link) { width: 100%; }
+	.u .n-przychodnie { display: block; padding: 70px 16px; }
+	.u .n-przychodnie > h2 { margin-bottom: 28px; }
+	.u .sg-placowka + .sg-placowka { margin-top: 42px; }
+}
+/* tablet w pionie: pionowe zdjęcie nie zajmuje całego ekranu */
+@media (min-width: 600px) and (max-width: 899px) { .u .n-sprzet > figure { max-width: 480px; padding: 56px 0 0 16px; } }

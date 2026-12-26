@@ -1,0 +1,84 @@
+/* Strona przychodni w układzie nowych stron (klasy u-* z usluga.css, p-* na blokach w treści; działa też w edytorze). Zdjęcia bez kadrowania. */
+.u .p-gora h2 { margin-top: 14px; font: 600 22px/30px var(--font-head); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.u .p-gora .u-gora__t > * + .sg-placowka__dzielnica { margin-top: 28px; }
+.u .sg-placowka__dzielnica { font: 700 13px/28px var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: var(--teal-700); }
+.u .p-gora .sg-pr__adres { font: 600 20px/28px var(--font-head); }
+.u .p-gora .sg-pr__linia { margin-top: 0; }
+.u .p-gora .sg-pr__adres + .sg-pr__linia { margin-top: 20px; }
+.u .p-gora .sg-pr__linia a { display: inline-flex; align-items: center; min-height: 44px; }
+.u .p-gora .sg-placowka__godziny { margin-top: 20px; }
+.u .p-gora .sg-pr__przyciski { margin-top: 28px; gap: 14px; }
+.u .p-gora .sg-przycisk { min-height: 56px; }
+.u .p-dojazd { background: var(--surface-alt); }
+.u .p-dojazd__s, .u .p-opis { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 28px; padding: 112px var(--pad-r) 112px var(--pad-l); }
+.u .p-dojazd__s { padding-bottom: 84px; }
+.u .p-opis > h2, .u .p-dojazd__l { grid-column: 1 / 7; }
+.u .p-opis__t, .u .p-dojazd__s > .p-linie { grid-column: 7 / 13; margin: 0 0 0 28px; }
+.u .p-dojazd__l p { max-width: 540px; margin-top: 28px; }
+.u .p-dojazd__l .wp-block-buttons { margin: 28px 0 0; }
+.u .p-dojazd__l .wp-block-button__link { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 0; border-radius: var(--radius-ui); box-shadow: inset 0 0 0 2px var(--primary); background: transparent; color: var(--primary); font: 600 16px/20px var(--font-body); text-decoration: none; transition: background-color 140ms, color 140ms; }
+.u .p-dojazd__l .wp-block-button__link:hover { background: var(--primary); color: #fff; }
+.u .p-linie table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; border-bottom: 1px solid var(--border); font: 400 17px/28px var(--font-body); color: var(--ink); }
+.u .p-linie :is(th, td) { padding: 20px 0; border: 0; border-top: 1px solid var(--border); vertical-align: top; }
+.u .p-linie :is(th, td):first-child { width: 112px; text-align: left; font: 600 17px/28px var(--font-head); }
+.u .sg-pr__mapa { margin: 0; }
+.u .sg-pr__mapa iframe { display: block; width: 100%; height: 448px; border: 0; background: var(--border); }
+.u .p-wnetrze { padding: 112px var(--pad-r) 112px var(--pad-l); }
+.u .p-opis__t p + p, .u .p-opis__t ul + p { margin-top: 28px; }
+.u .p-opis__t ul { columns: 2; column-gap: 28px; margin-top: 14px; padding-left: 20px; }
+.u .p-opis__t li { font: 400 17px/28px var(--font-body); color: var(--ink); }
+.u .p-opis__t li::marker { color: var(--brand-teal); }
+.u .p-wnetrze > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 42px; }
+.u .p-dol { display: grid; grid-template-columns: var(--pad-l) minmax(0, 1fr) calc((100% - var(--pad-l) - var(--pad-r) - 28px) / 2) var(--pad-r); background: var(--navy-900); }
+.u .p-patron { grid-column: 1 / 3; display: grid; grid-template-columns: subgrid; align-content: center; padding: 84px 0; background: var(--brand-teal); }
+.u .p-patron p { grid-column: 2; max-width: 540px; margin-right: 42px; color: var(--ink-on-brand); }
+.u .p-patron .p-etykieta, .u .sg-pr__druga .sg-placowka__dzielnica { font: 700 13px/28px var(--font-head); letter-spacing: .08em; text-transform: uppercase; }
+.u .p-wnetrze > div:first-child { margin-top: 0; }
+.u .p-patron .p-etykieta + * { margin-top: 14px; }
+.u .p-patron h2 { grid-column: 2; max-width: 540px; margin-right: 42px; font: 700 26px/38px var(--font-head); color: var(--ink-on-brand); }
+.u .p-patron h2 + p { margin-top: 28px; }
+.u .p-patron p:not(.p-etykieta) + p { margin-top: 20px; }
+.u .sg-pr__druga { grid-column: 3 / 5; grid-row: auto; display: grid; row-gap: 0; border: 0; grid-template-columns: subgrid; align-content: center; padding: 84px 0; color: #fff; text-decoration: none; }
+.u .sg-pr__druga > span { grid-column: 1; margin-left: 28px; }
+.u .sg-pr__druga .sg-placowka__dzielnica { color: #fff; }
+.u .sg-pr__druga .sg-pr__druga-nazwa { display: flex; align-items: center; justify-content: space-between; column-gap: 14px; margin-top: 14px; font: 700 26px/38px var(--font-head); color: #fff; }
+.u .sg-pr__druga .sg-pr__druga-nazwa svg { flex: none; }
+.u .sg-pr__druga .sg-pr__druga-adres { margin-top: 8px; font: 400 17px/28px var(--font-body); color: #fff; }
+.u .sg-pr__druga:hover .sg-pr__druga-nazwa { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 899px) {
+	.u .p-gora .sg-pr__przyciski .sg-przycisk { width: 100%; }
+	.u .p-opis, .u .p-dojazd__s { display: block; padding: 70px 16px; }
+	.u .p-dojazd__s { padding-bottom: 56px; }
+	.u .p-opis__t { margin: 14px 0 0; }
+	.u .p-dojazd__s > .p-linie { margin: 42px 0 0; }
+	.u .p-linie :is(th, td):first-child { width: 88px; }
+	.u .p-linie :is(th, td) { padding: 16px 0; }
+	.u .p-dojazd__l p { margin-top: 14px; }
+	.u .p-dojazd__l :is(.wp-block-button, .wp-block-button__link) { width: 100%; }
+	.u .sg-pr__mapa iframe { height: 336px; }
+	.u .p-wnetrze { padding: 70px 16px; }
+	.u .p-wnetrze > div { grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+	.u .p-wnetrze figure:first-child { grid-column: 1 / -1; }
+	.u .p-dol, .u .p-patron, .u .sg-pr__druga { display: block; }
+	.u .p-patron, .u .sg-pr__druga { padding: 56px 16px; }
+	.u .sg-pr__druga > span { display: block; margin-left: 0; }
+	.u .p-patron :is(p, h2) { margin-right: 0; }
+	.u .p-patron h2 { font-size: 22px; line-height: 32px; }
+	.u .p-gora .sg-pr__email a { font-size: clamp(12.5px, 3.8vw, 17px); }
+	.u .sg-pr__druga .sg-pr__druga-nazwa { font-size: 22px; line-height: 32px; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+	.u .p-wnetrze > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.u .p-wnetrze figure:first-child { grid-column: auto; }
+}
+/* adres e-mail w jednym wierszu obok zdjęcia */
+@media (min-width: 900px) and (max-width: 1199px) { .u .p-gora .sg-pr__email a { font-size: clamp(14px, 1.5vw, 17px); } }
+/* Galeria z poziomych zdjęć 3:2: duże po lewej, dwa pod sobą po prawej, równa wysokość bez kadrowania */
+@media (min-width: 900px) {
+	.u .p-wnetrze > .p-poziom { grid-template-columns: minmax(0, 1fr) calc((100% - 70px) / 3); }
+	.u .p-poziom > figure:first-child { grid-row: 1 / 3; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+	.u .p-wnetrze > .p-poziom { grid-template-columns: 1fr 1fr; }
+	.u .p-wnetrze > .p-poziom > figure:first-child { grid-column: 1 / -1; }
+}

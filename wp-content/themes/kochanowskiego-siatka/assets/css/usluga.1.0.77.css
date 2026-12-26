@@ -1,0 +1,128 @@
+/* Podstrona usługi w układzie nowej strony głównej (klasy u-* na blokach w treści; działa też w edytorze).
+   Barwy, kroje i skala z siatka.css. Zdjęcia w pełnych proporcjach — bez kadrowania. */
+.u.u :where(h1, h2, h3, h4, p, ul, figure, .wp-block-group) { margin: 0; }
+.u figure img { display: block; width: 100%; height: auto; }
+.u h1 { font: 700 40px/48px var(--font-head); letter-spacing: -.01em; color: var(--primary); }
+.u h2, .u .u-lista__t { font: 700 30px/38px var(--font-head); color: var(--primary); }
+.u h3 { font: 600 22px/30px var(--font-head); color: var(--ink); }
+.u h4 { font: 600 20px/28px var(--font-head); color: var(--ink); }
+.u p { font: 400 17px/28px var(--font-body); color: var(--ink); }
+.u .u-lista__t strong { font: inherit; }
+.u .u-gora { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 56px; align-items: start; padding-left: var(--pad-l); }
+.u .u-gora__t { padding: 28px 0 56px; }
+.u .rank-math-breadcrumb p { font: 400 15px/24px var(--font-body); color: var(--ink-muted); }
+.u .rank-math-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-muted); }
+.u .u-gora h1 { margin-top: 42px; }
+.u .u-gora h2 { margin-top: 14px; font: 700 13px/18px var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: var(--teal-700); }
+.u .u-gora h3 { margin-top: 42px; }
+.u .u-gora h3 + p { margin-top: 14px; }
+.u .u-lista { padding: 112px var(--pad-r) 0 var(--pad-l); }
+.u .u-lista ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; margin-top: 42px; padding: 0; list-style: none; border-bottom: 1px solid var(--border); }
+.u .u-lista li { display: flex; align-items: center; min-height: 84px; padding: 14px 0; border-top: 1px solid var(--border); font: 600 19px/26px var(--font-head); color: var(--ink); }
+.u .u-lista li strong { font-weight: inherit; }
+.u .u-opis { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 28px; padding: 112px var(--pad-r) 112px var(--pad-l); }
+.u .u-opis__l { grid-column: 1 / 7; align-self: start; position: sticky; top: 28px; }
+.u .u-opis__l figure { margin-top: 42px; }
+.u .u-opis__t { grid-column: 7 / 13; padding-left: 28px; }
+.u .u-opis__t h4 { margin-top: 42px; padding-top: 28px; border-top: 1px solid var(--border); }
+.u .u-opis__t h4 + p { margin-top: 14px; }
+.u .u-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; padding: 56px var(--pad-r) 56px var(--pad-l); background: var(--surface-alt); }
+.u .u-cta > p { font: 600 22px/30px var(--font-head); }
+.u .u-cta .sg-pr__przyciski { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; }
+.u .u-cta .sg-przycisk { min-height: 56px; }
+@media (max-width: 1199px) { .u .u-gora { column-gap: 28px; } }
+@media (max-width: 899px) {
+	.u h1 { font-size: 32px; line-height: 40px; }
+	.u h2, .u .u-lista__t { font-size: 26px; line-height: 34px; }
+	.u h3 { font-size: 20px; line-height: 28px; }
+	.u .u-gora { display: block; padding: 0; }
+	.u .u-gora__t { padding: 14px 16px 42px; }
+	.u .u-gora h1 { margin-top: 14px; }
+	.u .u-gora h3 { margin-top: 28px; }
+	.u .u-lista { padding: 70px 16px 0; }
+	.u .u-lista ul { grid-template-columns: 1fr; margin-top: 28px; }
+	.u .u-lista li { min-height: 56px; font-size: 17px; line-height: 24px; }
+	.u .u-opis { display: block; padding: 70px 16px; }
+	.u .u-opis__l { position: static; }
+	.u .u-opis__l figure { margin-top: 28px; }
+	.u .u-opis__t { padding: 28px 0 0; }
+	.u .u-cta { display: block; padding: 42px 16px; }
+	.u .u-cta .sg-pr__przyciski { margin-top: 28px; }
+	.u .u-cta .sg-przycisk { width: 100%; }
+}
+
+/* Warianty dla pozostałych usług */
+.u .u-gora:not(:has(> figure)) { display: block; padding-right: var(--pad-r); }
+.u .u-gora:not(:has(> figure)) .u-gora__t { max-width: 804px; padding-bottom: 0; }
+.u .u-gora:has(> .u-f-pion) { grid-template-columns: minmax(0, 1fr) min(36vw, 520px); }
+.u h5 { font: 600 17px/28px var(--font-head); color: var(--ink); }
+.u .u-gora h3 + h5, .u .u-gora p + h5 { margin-top: 28px; }
+.u .u-gora h5 + p { margin-top: 14px; }
+.u .u-gora h2 + p { margin-top: 28px; }
+.u :is(.u-gora__t, .u-opis__t, .u-para__t) p + p { margin-top: 28px; }
+.u :is(.u-lista, .u-para) > h4 { font: 700 30px/38px var(--font-head); color: var(--primary); }
+.u .u-lista > :is(h4, .u-lista__t) { max-width: 804px; }
+.u .u-lista > .u-lista__t--dlugi { font: 600 22px/30px var(--font-head); color: var(--ink); }
+.u .u-lista > p:not(.u-lista__t) { max-width: 712px; margin-top: 28px; }
+.u .u-lista > ul + p:not(.u-lista__t) { margin-top: 42px; }
+.u .u-lista--tekst li { display: block; min-height: 0; padding: 20px 0; font: 400 17px/28px var(--font-body); }
+.u .u-lista--tekst li strong { font-weight: 700; }
+.u .u-para { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 28px; padding: 112px var(--pad-r) 0 var(--pad-l); }
+.u .u-para > :first-child { grid-column: 1 / 7; }
+.u .u-para__t { grid-column: 7 / 13; padding-left: 28px; }
+.u .u-opis__l h3 { font: 700 30px/38px var(--font-head); color: var(--primary); }
+.u .u-opis__t > h4:first-child { margin-top: 0; }
+.u .u-opis__t ul { margin-top: 14px; padding-left: 20px; }
+.u .u-opis__t li { font: 400 17px/28px var(--font-body); color: var(--ink); }
+.u .u-opis__t li + li { margin-top: 8px; }
+.u .u-opis__t li::marker { color: var(--brand-teal); }
+.u .u-opis__t ul + p { margin-top: 28px; }
+.u .u-opis__t h5 { margin-top: 28px; }
+.u .u-opis__t h4 + h5 { margin-top: 14px; }
+.u .u-opis__t h5 + p { margin-top: 8px; }
+/* Para zdjęć o równej wysokości: szerokość według proporcji kadru. */
+.u .u-duo { display: flex; gap: 28px; align-items: flex-start; }
+.u .u-duo > figure { flex: 1.503 1 0; min-width: 0; }
+.u .u-duo > .u-f-pion { flex-grow: .665; }
+.u section.u-duo { padding: 0 var(--pad-r) 112px var(--pad-l); }
+.u .u-opis__l .u-duo { margin-top: 42px; }
+.u .u-opis__l .u-duo figure { margin-top: 0; }
+.u :is(.u-gora, .u-lista, .u-para) + .u-cta { margin-top: 112px; }
+@media (max-width: 899px) {
+	.u .u-gora:not(:has(> figure)) { padding: 0; }
+	.u :is(.u-lista, .u-para) > h4, .u .u-opis__l h3 { font-size: 26px; line-height: 34px; }
+	.u .u-lista > .u-lista__t--dlugi { font-size: 20px; line-height: 28px; }
+	.u .u-lista--tekst li { padding: 16px 0; }
+	.u .u-para { display: block; padding: 70px 16px 0; }
+	.u .u-para__t { padding: 14px 0 0; }
+	.u section.u-duo { flex-direction: column; padding: 0 16px 70px; gap: 14px; }
+	.u section.u-duo > figure { flex: none; width: 100%; }
+	.u .u-opis__l .u-duo { margin-top: 28px; gap: 14px; }
+	.u :is(.u-gora, .u-lista, .u-para) + .u-cta { margin-top: 70px; }
+}
+
+/* Lista artykułów (nowotwory psów i kotów): nazwa po lewej, opis po prawej */
+.u .u-wpisy { padding: 112px var(--pad-r) 0 var(--pad-l); }
+.u .u-wpis { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 28px; padding: 42px 0; border-top: 1px solid var(--border); }
+.u .u-wpis:last-child { border-bottom: 1px solid var(--border); }
+.u .u-wpis > h4 { grid-column: 1 / 7; font: 600 22px/30px var(--font-head); }
+.u .u-wpis > h4 a { color: var(--primary); text-decoration: none; }
+.u .u-wpis > h4 a:hover { color: var(--teal-700); text-decoration: underline; text-underline-offset: 4px; }
+.u .u-wpis__t { grid-column: 7 / 13; padding-left: 28px; }
+.u .u-wpis__t .koch-czytaj-dalej { margin-top: 8px; }
+.u .koch-czytaj-dalej a { display: inline-flex; align-items: center; min-height: 44px; font: 600 15px/24px var(--font-body); }
+.u .u-wpisy + .u-cta { margin-top: 112px; }
+@media (max-width: 899px) {
+	.u .u-wpisy { padding: 70px 16px 0; }
+	.u .u-wpis { display: block; padding: 28px 0; }
+	.u .u-wpis > h4 { font-size: 20px; line-height: 28px; }
+	.u .u-wpis > h4 a { display: flex; align-items: center; min-height: 44px; }
+	.u .u-wpis__t { padding: 8px 0 0; }
+	.u .u-wpisy + .u-cta { margin-top: 70px; }
+}
+
+/* Akapity wstępne: wiersz do ok. 75 znaków. */
+.u .u-gora__t > p { max-width: 600px; }
+/* Wąskie telefony: najdłuższe nazwy („Elektrochemioterapia”, „gastroenterologiczną”) w jednym wierszu. */
+@media (max-width: 389px) { .u h1 { font-size: 8vw; } }
+@media (max-width: 359px) { .u .u-lista__t { font-size: 25px; } }

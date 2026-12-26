@@ -1,0 +1,77 @@
+/* Onkologia weterynaryjna — dodatek do usluga.css (klasy o-* na blokach w treści; działa też w edytorze). */
+.u .o-cytat { background: linear-gradient(90deg, var(--brand-teal) 85.7%, var(--primary) 85.7%); padding: 84px calc(14.3% + 28px) 84px var(--pad-l); }
+.u .o-cytat h4 { max-width: 900px; font: 700 26px/38px var(--font-head); color: var(--ink-on-brand); }
+.u .o-cytat p { margin-top: 20px; color: var(--ink-on-brand); }
+.u .o-wstep { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; padding: 112px var(--pad-r) 112px var(--pad-l); }
+.u .o-wstep p + p { padding-left: 28px; }
+/* Nagłówek sekcji: tytuł po lewej, zdanie po prawej */
+.u .o-glowa { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+.u .o-glowa h3 { font: 700 30px/38px var(--font-head); color: var(--primary); }
+.u .o-glowa h4 { padding-left: 28px; font: 400 17px/28px var(--font-body); }
+/* Terapie: cały wiersz jest linkiem */
+.u .o-terapie { padding: 112px var(--pad-r) 112px var(--pad-l); background: var(--surface-alt); }
+.u .o-wiersze { margin-top: 56px; border-bottom: 1px solid var(--border); }
+.u .o-wiersz { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: center; min-height: 84px; padding: 14px 0; border-top: 1px solid var(--border); }
+.u .o-wiersz h3 a { color: var(--primary); text-decoration: none; }
+.u .o-wiersz h3 a::after { content: ""; position: absolute; inset: 0; }
+.u .o-wiersz p { padding-left: 28px; }
+.u .o-wiersz:hover { border-top-color: var(--teal-700); }
+.u .o-wiersz:hover h3 a { color: var(--teal-700); text-decoration: underline; text-underline-offset: 4px; }
+/* Droga pacjenta */
+.u .o-droga { padding: 112px var(--pad-r) 112px var(--pad-l); }
+.u .o-kroki { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 28px; margin-top: 56px; }
+.u .o-krok { padding-top: 20px; border-top: 1px solid var(--border-strong); }
+.u .o-krok p { font: 400 15px/24px var(--font-body); color: var(--ink-muted); }
+.u .o-krok .o-krok__nr { font: 700 30px/38px var(--font-head); color: var(--teal-700); }
+.u .o-krok .o-krok__tytul { margin: 8px 0 6px; font: 600 19px/26px var(--font-head); color: var(--ink); }
+/* Nowotwory psów / kotów */
+.u .o-gatunki { display: grid; grid-template-columns: calc(var(--pad-l) + (100% - var(--pad-l) - var(--pad-r) + 28px) / 2) minmax(0, 1fr); background: var(--navy-900); }
+.u .o-gatunki a { display: flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 196px; padding: 28px; font: 700 30px/38px var(--font-head); color: #fff; text-decoration: none; }
+.u .o-gatunki h3:first-child a { padding-left: calc(max(0px, (100vw - 1440px) / 2) + var(--margin-l)); }
+.u .o-gatunki h3:last-child a { padding-right: calc(max(0px, (100vw - 1440px) / 2) + var(--margin-r)); border-left: 1px solid rgb(255 255 255 / .2); }
+.u .o-gatunki a:hover { background: var(--primary); }
+.u .o-gatunki a:focus-visible { outline-color: #fff; outline-offset: -6px; }
+.u .o-gatunki a::after { content: ""; flex: none; width: 28px; height: 28px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* Lekarz prowadzący i dalsze informacje */
+.u .o-lekarz { margin-top: 42px; padding-top: 20px; border-top: 1px solid var(--border); }
+.u .o-etykieta { font: 700 13px/18px var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: var(--teal-700); }
+.u .o-lekarz .o-nazwisko { margin-top: 12px; font: 600 22px/30px var(--font-head); }
+.u .o-lekarz .o-opis { font: 400 15px/24px var(--font-body); color: var(--ink-muted); }
+.u .o-lekarz a, .u .o-dalej a { display: inline-flex; align-items: center; min-height: 44px; font: 400 15px/22px var(--font-body); }
+.u .o-dalej { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 28px; padding: 0 var(--pad-r) 112px var(--pad-l); }
+.u .o-dalej__grupa { padding-top: 20px; border-top: 1px solid var(--border); }
+.u .o-dalej ul { margin-top: 8px; padding: 0; list-style: none; }
+/* Strony terapii: dwie grupy po połowie, terapie w dwóch kolumnach */
+.u .o-dalej--terapia { grid-template-columns: 1fr 1fr; padding-top: 112px; }
+.u .o-dalej--terapia > :first-child ul { columns: 2; column-gap: 28px; }
+.u .o-dalej--terapia li { break-inside: avoid; }
+@media (max-width: 1099px) {
+	.u .o-dalej { grid-template-columns: 1fr 1fr; row-gap: 42px; }
+}
+@media (max-width: 899px) {
+	.u .o-cytat { padding: 56px calc(14.3% + 16px) 56px 16px; }
+	.u .o-cytat h4 { font-size: 20px; line-height: 30px; }
+	.u .o-wstep { display: block; padding: 70px 16px; }
+	.u .o-wstep p + p { margin-top: 28px; padding: 0; }
+	.u .o-glowa { display: block; }
+	.u .o-glowa h3 { font-size: 26px; line-height: 34px; }
+	.u .o-glowa h4 { margin-top: 14px; padding: 0; }
+	.u .o-terapie, .u .o-droga { padding: 70px 16px; }
+	.u .o-wiersze { margin-top: 28px; }
+	.u .o-wiersz { display: block; min-height: 0; padding: 16px 0; }
+	.u .o-wiersz p { margin-top: 4px; padding: 0; font-size: 15px; line-height: 24px; }
+	.u .o-kroki { grid-template-columns: 1fr; row-gap: 20px; margin-top: 28px; }
+	.u .o-krok { display: grid; grid-template-columns: 42px 1fr; padding-top: 16px; }
+	.u .o-krok .o-krok__nr { grid-row: 1 / 3; }
+	.u .o-krok .o-krok__tytul { margin: 6px 0 4px; }
+	.u .o-gatunki { display: block; }
+	.u .o-gatunki h3 a, .u .o-gatunki h3:first-child a, .u .o-gatunki h3:last-child a { min-height: 98px; padding: 16px; border-left: 0; font-size: 22px; line-height: 30px; }
+	.u .o-gatunki h3:last-child a { border-top: 1px solid rgb(255 255 255 / .2); }
+	.u .o-lekarz { margin-top: 28px; }
+	.u .o-dalej { padding: 0 16px 70px; }
+	.u .o-dalej--terapia { padding-top: 70px; }
+}
+@media (max-width: 599px) {
+	.u .o-dalej { grid-template-columns: 1fr; row-gap: 28px; }
+	.u .o-dalej--terapia > :first-child ul { columns: 1; }
+}
